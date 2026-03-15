@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Make a Reservation{% endblock %}
+
+{% block body %}
+<h1>Book a Table at La Maison</h1>
+
+{{ form_start(form) }}
+    {{ form_row(form.name) }}
+    {{ form_row(form.email) }}
+    {{ form_row(form.phone) }}
+    {{ form_row(form.date) }}
+    {{ form_row(form.time) }}
+    {{ form_row(form.partySize) }}
+    {{ form_row(form.specialRequests) }}
+    {{ form_row(form.privateDining) }}
+<button class="btn btn-primary">Submit</button>
+{{ form_end(form) }}
+{% endblock %}
