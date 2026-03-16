@@ -6,6 +6,10 @@
 <h1>Book a Table at La Maison</h1>
 
 {{ form_start(form) }}
+
+    {# GLOBAL FORM ERRORS #}
+    {{ form_errors(form) }}
+
     {{ form_row(form.name) }}
     {{ form_row(form.email) }}
     {{ form_row(form.phone) }}
@@ -14,6 +18,9 @@
     {{ form_row(form.partySize) }}
     {{ form_row(form.specialRequests) }}
     {{ form_row(form.privateDining) }}
+
 <button class="btn btn-primary">Submit</button>
+
 {{ form_end(form) }}
+
 {% endblock %}

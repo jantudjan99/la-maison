@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Make a Reservation{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1 class="mb-4">Book a Table at La Maison</h1>
+    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+        <div class="mb-3">{{ form_row(form.name, {'attr': {'class': 'form-control'}}) }}</div>
+        <div class="mb-3">{{ form_row(form.email, {'attr': {'class': 'form-control'}}) }}</div>
+        <div class="mb-3">{{ form_row(form.phone, {'attr': {'class': 'form-control'}}) }}</div>
+        <div class="mb-3">{{ form_row(form.date, {'attr': {'class': 'form-control'}}) }}</div>
+        <div class="mb-3">{{ form_row(form.time, {'attr': {'class': 'form-select'}}) }}</div>
+        <div class="mb-3">{{ form_row(form.partySize, {'attr': {'class': 'form-control'}}) }}</div>
+        <div class="mb-3">{{ form_row(form.specialRequests, {'attr': {'class': 'form-control'}}) }}</div>
+        <div class="mb-3">{{ form_row(form.privateDining, {'attr': {'class': 'form-check-input'}}) }}</div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    {{ form_end(form) }}
+</div>
+{% endblock %}
