@@ -13,5 +13,5 @@ controllers:
 
 app_reservation:
     path: /reservation
-    controller: App\Controller\ReservationController::reserve
+    controller: App\Controller\ReservationController::new
     methods: [GET, POST]
