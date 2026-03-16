@@ -15,3 +15,18 @@ app_reservation:
     path: /reservation
     controller: App\Controller\ReservationController::new
     methods: [GET, POST]
+
+admin_dashboard:
+    path: /admin
+    controller: App\Controller\AdminController::dashboard
+    methods: [GET]
+
+admin_reservation_detail:
+    path: /admin/reservation/{id}
+    controller: App\Controller\AdminController::reservationDetail
+    methods: [GET]
+
+admin_reservation_status:
+    path: /admin/reservation/{id}/status/{status}
+    controller: App\Controller\AdminController::changeStatus
+    methods: [GET]
