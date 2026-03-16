@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block body %}
+<h1>Reservations Dashboard</h1>
+
+<form method="get" class="mb-4">
+    <input type="date" name="date" value="{{ app.request.query.get('date') }}">
+    <select name="status">
+        <option value="">All Statuses</option>
+        <option value="Pending" {% if app.request.query.get('status') == 'Pending' %}selected{% endif %}>Pending</option>
+        <option value="Confirmed" {% if app.request.query.get('status') == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+        <option value="Cancelled" {% if app.request.query.get('status') == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+        <option value="Completed" {% if app.request.query.get('status') == 'Completed' %}selected{% endif %}>Completed</option>
+    </select>
+    <button class="btn btn-secondary">Filter</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ref Code</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Party Size</th>
+            <th>Status</th>
+            <th>Private Dining</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in reservations %}
+            <tr {% if r.partySize >= 20 or (r.privateDining and r.partySize >= 12) %}class="table-danger"{% endif %}>
+                <td>{{ r.referenceCode }}</td>
+                <td>{{ r.name }}</td>
+                <td>{{ r.date|date('Y-m-d') }}</td>
+                <td>{{ r.time|date('H:i') }}</td>
+                <td>{{ r.partySize }}</td>
+                <td>{{ r.status }}</td>
+                <td>{{ r.privateDining ? 'Yes' : 'No' }}</td>
+                <td>
+                    <a href="{{ path('admin_reservation_detail', {'id': r.id}) }}" class="btn btn-sm btn-info">View</a>
+                    <a href="{{ path('admin_reservation_status', {'id': r.id, 'status': 'Confirmed'}) }}" class="btn btn-sm btn-success">Confirm</a>
+                    <a href="{{ path('admin_reservation_status', {'id': r.id, 'status': 'Cancelled'}) }}" class="btn btn-sm btn-danger">Cancel</a>
+                    <a href="{{ path('admin_reservation_status', {'id': r.id, 'status': 'Completed'}) }}" class="btn btn-sm btn-primary">Complete</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8">No reservations found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
