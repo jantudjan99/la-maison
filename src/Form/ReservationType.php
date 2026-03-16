@@ -31,21 +31,29 @@ class ReservationType extends AbstractType
             ->add('date', DateType::class, [
                 'widget' => 'single_text',
                 'label' => 'Reservation Date',
-                'constraints' => [new Assert\NotBlank()],
+                'constraints' => [
+                    new Assert\NotBlank(),
+                    new Assert\GreaterThanOrEqual('today'),
+                    new Assert\LessThanOrEqual('+30 days'),
+                ],
             ])
-            ->add('time', TimeType::class, [
+            /*->add('time', TimeType::class, [
                 'widget' => 'single_text',
                 'label' => 'Time Slot',
-                'constraints' => [new Assert\NotBlank()],
-            ])
+            ])*/
             ->add('partySize', IntegerType::class, [
                 'label' => 'Number of Guests',
-                'constraints' => [new Assert\NotBlank(), new Assert\Positive()],
+                'constraints' => [
+                    new Assert\NotBlank(),
+                    new Assert\Positive(),
+                ],
             ])
             ->add('specialRequests', TextareaType::class, [
                 'label' => 'Special Requests',
                 'required' => false,
-                'attr' => ['maxlength' => 500],
+                'constraints' => [
+                    new Assert\Length(max: 500)
+                ]
             ])
             ->add('privateDining', CheckboxType::class, [
                 'label' => 'Private Dining',
