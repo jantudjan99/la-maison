@@ -1,3 +1,5 @@
+#!/bin/sh
+
 until pg_isready -h database -p 5432; do
   echo "Waiting for database..."
   sleep 2
